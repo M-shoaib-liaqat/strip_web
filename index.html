@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stripe Integration Specialist | Payment Systems That Actually Work</title>
+    <title>Payment Integration Specialist | Payment Systems That Actually Work</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         * {
@@ -641,7 +641,7 @@
     <div class="bg-animation"></div>
 
     <nav>
-        <div class="logo">⚡ StripeExpert</div>
+        <div class="logo">⚡ PaymentExpert</div>
         <ul class="nav-links">
             <li><a href="#services">Services</a></li>
             <li><a href="#process">Process</a></li>
@@ -660,15 +660,15 @@
         <div class="bot-shadow"></div>
     </div>
     <div class="guide-bubble" id="guideBubble">
-        <p id="guideText">Hey! I'm StripeBot. I'll guide you through everything. Click me anytime!</p>
+        <p id="guideText">Hey! I'm PaymentBot. I'll guide you through everything. Click me anytime!</p>
     </div>
 
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
             <h1>Stop Losing Money to Broken Payment Systems</h1>
-            <p>Professional Stripe integration in 48 hours. No complexity. No headaches. Just payments that work.</p>
-            <a href="#contact" class="cta-primary">Start Your Project - $300</a>
+            <p>Professional payment integration in 48 hours. No complexity. No headaches. Just payments that work.</p>
+            <a href="#contact" class="cta-primary">Get Your Custom Quote</a>
         </div>
     </section>
 
@@ -699,23 +699,24 @@
             <div class="service-card" data-package="quick">
                 <div class="service-icon"><i class="fas fa-rocket"></i></div>
                 <h3>Quick Start</h3>
-                <div class="service-price">$300</div>
+                <div class="service-price">Custom Pricing</div>
                 <p>Perfect for launching your first payment system</p>
                 <ul class="service-features">
-                    <li>Stripe checkout setup</li>
+                    <li>Payment gateway setup</li>
                     <li>Custom payment page</li>
                     <li>Success & cancel flows</li>
                     <li>Basic webhook handling</li>
                     <li>Mobile-optimized design</li>
                     <li>7-day support</li>
                 </ul>
-                <a href="https://buy.stripe.com/test_quickstart" onclick="triggerSuccessState()" class="cta-primary" style="display: block; text-align: center; padding: 15px;">Pay & Start $300</a>
+                <a href="#contact" onclick="triggerSuccessState()" class="cta-primary" style="display: block; text-align: center; padding: 15px;">Contact Us for Quote</a>
+                <p style="text-align: center; font-size: 14px; color: #666; margin-top: 10px;">Enter your details below and we'll contact you with pricing</p>
             </div>
 
             <div class="service-card" data-package="pro">
                 <div class="service-icon"><i class="fas fa-chart-line"></i></div>
                 <h3>Pro Package</h3>
-                <div class="service-price">$450</div>
+                <div class="service-price">Custom Pricing</div>
                 <p>Complete subscription billing system</p>
                 <ul class="service-features">
                     <li>Everything in Quick Start</li>
@@ -726,24 +727,26 @@
                     <li>Free trials setup</li>
                     <li>14-day support</li>
                 </ul>
-                <a href="https://buy.stripe.com/test_pro" onclick="triggerSuccessState()" class="cta-primary" style="display: block; text-align: center; padding: 15px;">Pay & Start $450</a>
+                <a href="#contact" onclick="triggerSuccessState()" class="cta-primary" style="display: block; text-align: center; padding: 15px;">Contact Us for Quote</a>
+                <p style="text-align: center; font-size: 14px; color: #666; margin-top: 10px;">Enter your details below and we'll contact you with pricing</p>
             </div>
 
             <div class="service-card" data-package="enterprise">
                 <div class="service-icon"><i class="fas fa-building"></i></div>
                 <h3>Enterprise</h3>
-                <div class="service-price">$700</div>
+                <div class="service-price">Custom Pricing</div>
                 <p>Full-scale payment infrastructure</p>
                 <ul class="service-features">
                     <li>Everything in Pro Package</li>
                     <li>Advanced webhook system</li>
-                    <li>Stripe Tax integration</li>
+                    <li>Tax integration</li>
                     <li>Invoice generation</li>
                     <li>Multi-currency support</li>
                     <li>Analytics dashboard</li>
                     <li>30-day support</li>
                 </ul>
-                <a href="https://buy.stripe.com/test_enterprise" onclick="triggerSuccessState()" class="cta-primary" style="display: block; text-align: center; padding: 15px;">Pay & Start $700</a>
+                <a href="#contact" onclick="triggerSuccessState()" class="cta-primary" style="display: block; text-align: center; padding: 15px;">Contact Us for Quote</a>
+                <p style="text-align: center; font-size: 14px; color: #666; margin-top: 10px;">Enter your details below and we'll contact you with pricing</p>
             </div>
         </div>
     </section>
@@ -774,7 +777,7 @@
                 <div class="timeline-number">3</div>
                 <div class="timeline-content">
                     <h3>Testing & Launch</h3>
-                    <p>Thorough testing in Stripe's test mode, then a smooth transition to production. I walk you through everything and ensure you're comfortable managing your payments.</p>
+                    <p>Thorough testing in development environment, then a smooth transition to production. I walk you through everything and ensure you're comfortable managing your payments.</p>
                 </div>
                 <div style="flex: 1;"></div>
             </div>
@@ -794,35 +797,36 @@
     <section class="section" id="contact">
         <h2 class="section-title">Let's Build Your Payment System</h2>
         <div class="contact-section">
-            <form id="contactForm">
+            <form id="contactForm" action="https://formspree.io/f/xlgrqvkg" method="POST">
                 <div class="form-group">
                     <label for="name">Your Name</label>
-                    <input type="text" id="name" required>
+                    <input type="text" name="name" id="name" required>
                 </div>
                 <div class="form-group">
                     <label for="email">Email Address</label>
-                    <input type="email" id="email" required>
+                    <input type="email" name="email" id="email" required>
                 </div>
                 <div class="form-group">
                     <label for="business">Business/Website Name</label>
-                    <input type="text" id="business" required>
+                    <input type="text" name="business" id="business" required>
                 </div>
                 <div class="form-group">
                     <label for="package">Which Package?</label>
-                    <input type="text" id="package" placeholder="Quick Start / Pro / Enterprise" required>
+                    <input type="text" name="package" id="package" placeholder="Quick Start / Pro / Enterprise" required>
                 </div>
                 <div class="form-group">
                     <label for="message">Tell Me About Your Project</label>
-                    <textarea id="message" required></textarea>
+                    <textarea name="message" id="message" required></textarea>
                 </div>
-                <button type="submit" class="submit-btn">Send Project Details →</button>
+                <button type="submit" class="submit-btn" id="submitBtn">Send Project Details →</button>
+                <div id="formMessage" style="display: none; text-align: center; margin-top: 20px; padding: 15px; border-radius: 8px;"></div>
             </form>
             <p style="text-align: center; margin-top: 20px; color: #666;">Response within 4 hours • No spam, ever</p>
         </div>
     </section>
 
     <footer>
-        <p>&copy; 2024 StripeExpert. Built to help businesses get paid properly.</p>
+        <p>&copy; 2024 PaymentExpert. Built to help businesses get paid properly.</p>
     </footer>
 
     <script>
@@ -833,10 +837,10 @@
         let messagesEnabled = true;
 
         const states = {
-            IDLE: "👋 Hi! Welcome to StripeExpert. I'm here to guide you through setting up payments that actually work. Double-click me to disable messages anytime.",
-            WALKING: "🚶‍♂️ As you scroll, check out the packages. Each one gets you a complete payment system in 48 hours!",
-            HAPPY: "😊 Great choice! This package includes custom checkout pages, webhooks, and full support. You'll be processing payments confidently.",
-            SUCCESS: "🎉 Perfect! After secure payment, I'll start your project right away and deliver a working system within 48 hours."
+            IDLE: "👋 Hi! Welcome to PaymentExpert. I'm here to guide you through setting up payments that actually work. Double-click me to disable messages anytime.",
+            WALKING: "🚶‍♂️ As you scroll, check out the packages. Contact us for custom quotes and we'll build your perfect payment solution!",
+            HAPPY: "😊 Great choice! This package includes custom checkout pages, webhooks, and full support. Contact us for a personalized quote.",
+            SUCCESS: "🎉 Great choice! Fill out the contact form below and I'll send you a custom quote within 24 hours."
         };
 
         // Welcome message on load
@@ -875,7 +879,7 @@
                 const packageType = card.getAttribute('data-package');
                 let message = "";
                 if (packageType === 'quick') {
-                    message = "😊 Perfect for beginners! You'll get a basic Stripe checkout with custom pages and 7 days of support. Payment starts the 48-hour build.";
+                    message = "😊 Perfect for beginners! You'll get a basic payment checkout with custom pages and 7 days of support. Contact us for pricing and we'll start the 48-hour build.";
                 } else if (packageType === 'pro') {
                     message = "😊 For growing businesses! Includes subscriptions, customer portal, and email notifications. Full system delivered in 48 hours.";
                 } else if (packageType === 'enterprise') {
@@ -900,30 +904,64 @@
         }
 
         // Form submission
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const business = document.getElementById('business').value;
-            const packageType = document.getElementById('package').value;
-            const message = document.getElementById('message').value;
+            const submitBtn = document.getElementById('submitBtn');
+            const formMessage = document.getElementById('formMessage');
+            const originalText = submitBtn.textContent;
             
-            const subject = encodeURIComponent(`Stripe Integration - ${packageType} Package`);
-            const body = encodeURIComponent(
-                `Name: ${name}\n` +
-                `Email: ${email}\n` +
-                `Business: ${business}\n` +
-                `Package: ${packageType}\n\n` +
-                `Project Details:\n${message}`
-            );
+            // Show loading state
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.7';
             
-            updateBubble("📧 Thanks! I'll review your details and start building your custom payment system. You'll hear back within 24 hours with next steps.");
-            
-            // Replace with your actual email
-            setTimeout(() => {
-                window.location.href = `mailto:your-email@example.com?subject=${subject}&body=${body}`;
-            }, 2000);
+            try {
+                const formData = new FormData(this);
+                const response = await fetch(this.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    // Success
+                    formMessage.style.display = 'block';
+                    formMessage.style.backgroundColor = '#22c55e';
+                    formMessage.style.color = 'white';
+                    formMessage.textContent = '✅ Thanks! Your message has been sent successfully. I\'ll review your details and get back to you within 24 hours.';
+                    
+                    // Reset form
+                    this.reset();
+                    
+                    // Update bot message
+                    updateBubble("🎉 Message sent! I'll review your project details and start planning your custom payment system. Expect a response within 24 hours.");
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        formMessage.style.display = 'none';
+                    }, 5000);
+                    
+                } else {
+                    throw new Error('Form submission failed');
+                }
+                
+            } catch (error) {
+                // Error
+                formMessage.style.display = 'block';
+                formMessage.style.backgroundColor = '#ef4444';
+                formMessage.style.color = 'white';
+                formMessage.textContent = '❌ Oops! Something went wrong. Please try again or contact me directly at your-email@example.com';
+                
+                console.error('Form submission error:', error);
+            } finally {
+                // Reset button
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+            }
         });
 
         // Smooth scrolling
