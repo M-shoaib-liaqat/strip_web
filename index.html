@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stripe Integration Specialist | Payment Systems That Actually Work</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+            /* Avatar Container */
+            .bot-container {
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                z-index: 1000;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .bot-avatar {
+                width: 80px;
+                height: 80px;
+                background: #6366f1;
+                border-radius: 50% 50% 40% 40%;
+                position: relative;
+                box-shadow: 0 10px 30px rgba(99, 102, 241, 0.5);
+                animation: floating 3s ease-in-out infinite;
+                cursor: pointer;
+                transition: transform 0.3s;
+            }
+
+            /* The Face */
+            .bot-face {
+                position: absolute;
+                top: 25%;
+                left: 15%;
+                width: 70%;
+                height: 40%;
+                background: #1a1a2e;
+                border-radius: 20px;
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                padding: 0 10px;
+            }
+
+            .eye {
+                width: 12px;
+                height: 12px;
+                background: #00f2ff;
+                border-radius: 50%;
+                box-shadow: 0 0 10px #00f2ff;
+                animation: blink 4s infinite;
+            }
+
+            /* Walking Animation for the "Legs" (Shadow) */
+            .bot-shadow {
+                width: 50px;
+                height: 10px;
+                background: rgba(0,0,0,0.3);
+                border-radius: 50%;
+                margin-top: 15px;
+                animation: shadowScale 3s ease-in-out infinite;
+            }
+
+            @keyframes floating {
+                0%, 100% { transform: translateY(0) rotate(0deg); }
+                50% { transform: translateY(-20px) rotate(2deg); }
+            }
+
+            @keyframes blink {
+                0%, 90%, 100% { transform: scaleY(1); }
+                95% { transform: scaleY(0); }
+            }
+
+            @keyframes shadowScale {
+                0%, 100% { transform: scaleX(1); }
+                50% { transform: scaleX(1.2); }
+            }
+
+            @keyframes walking {
+                0%, 100% { transform: translateY(0) rotate(0deg); }
+                25% { transform: translateY(-5px) rotate(-5deg); }
+                75% { transform: translateY(-5px) rotate(5deg); }
+            }
+
+            .guide-bubble {
+                position: fixed;
+                bottom: 170px;
+                right: 30px;
+                background: white;
+                color: #0a0a0a;
+                padding: 20px 25px;
+                border-radius: 20px;
+                max-width: 300px;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+                z-index: 999;
+                opacity: 0;
+                transform: translateY(20px);
+                transition: all 0.4s ease;
+                pointer-events: none;
+            }
+
+            .guide-bubble.active {
+                opacity: 1;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+
+            .guide-bubble::after {
+                content: '';
+                position: absolute;
+                bottom: -10px;
+                right: 40px;
+                width: 0;
+                height: 0;
+                border-left: 10px solid transparent;
+                border-right: 10px solid transparent;
+                border-top: 10px solid white;
+            }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #6366f1;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 50px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #ffffff 0%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            color: #a0a0a0;
+            margin-bottom: 50px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-primary {
+            display: inline-block;
+            padding: 20px 50px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.4);
+            animation: fadeInUp 1s ease 0.4s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-primary:hover::before {
+            left: 100%;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(99, 102, 241, 0.6);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: -50px auto 100px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-card {
+            background: rgba(99, 102, 241, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(99, 102, 241, 0.2);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: #a0a0a0;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        /* Section Container */
+        .section {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 70px;
+            background: linear-gradient(135deg, #ffffff 0%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 30px;
+            padding: 50px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+        }
+
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .service-card p {
+            color: #a0a0a0;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .service-price {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .service-features li {
+            padding: 10px 0;
+            color: #a0a0a0;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #6366f1;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Process Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #6366f1 0%, #8b5cf6 100%);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 100px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.4s;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+
+        .timeline-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .timeline-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #6366f1;
+        }
+
+        .timeline-content p {
+            color: #a0a0a0;
+            line-height: 1.8;
+        }
+
+        /* Contact Form */
+        .contact-section {
+            background: rgba(99, 102, 241, 0.05);
+            border-radius: 40px;
+            padding: 80px 60px;
+            max-width: 800px;
+            margin: 0 auto;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #a0a0a0;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 15px;
+            color: #ffffff;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(99, 102, 241, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: #666;
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                font-size: 0.9rem;
+            }
+
+            .guide-character {
+                width: 80px;
+                height: 80px;
+                font-size: 35px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .guide-bubble {
+                max-width: 250px;
+                bottom: 120px;
+                right: 20px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                flex-direction: column;
+                padding-left: 60px;
+            }
+
+            .timeline-number {
+                left: 30px;
+            }
+
+            .contact-section {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <nav>
+        <div class="logo">⚡ StripeExpert</div>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#contact">Get Started</a></li>
+        </ul>
+    </nav>
+
+    <!-- Guide Character -->
+    <div class="bot-container">
+        <div class="bot-avatar">
+            <div class="bot-face">
+                <div class="eye"></div>
+                <div class="eye"></div>
+            </div>
+        </div>
+        <div class="bot-shadow"></div>
+    </div>
+    <div class="guide-bubble" id="guideBubble">
+        <p id="guideText">Hey! I'm StripeBot. I'll guide you through everything. Click me anytime!</p>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Stop Losing Money to Broken Payment Systems</h1>
+            <p>Professional Stripe integration in 48 hours. No complexity. No headaches. Just payments that work.</p>
+            <a href="#contact" class="cta-primary">Start Your Project - $300</a>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-number">48h</div>
+            <div class="stat-label">Average Delivery</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Projects Completed</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Success Rate</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">$2M+</div>
+            <div class="stat-label">Processed Safely</div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <h2 class="section-title">Choose Your Integration</h2>
+        <div class="services-grid">
+            <div class="service-card" data-package="quick">
+                <div class="service-icon"><i class="fas fa-rocket"></i></div>
+                <h3>Quick Start</h3>
+                <div class="service-price">$300</div>
+                <p>Perfect for launching your first payment system</p>
+                <ul class="service-features">
+                    <li>Stripe checkout setup</li>
+                    <li>Custom payment page</li>
+                    <li>Success & cancel flows</li>
+                    <li>Basic webhook handling</li>
+                    <li>Mobile-optimized design</li>
+                    <li>7-day support</li>
+                </ul>
+                <a href="https://buy.stripe.com/test_quickstart" onclick="triggerSuccessState()" class="cta-primary" style="display: block; text-align: center; padding: 15px;">Pay & Start $300</a>
+            </div>
+
+            <div class="service-card" data-package="pro">
+                <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Pro Package</h3>
+                <div class="service-price">$450</div>
+                <p>Complete subscription billing system</p>
+                <ul class="service-features">
+                    <li>Everything in Quick Start</li>
+                    <li>Subscription management</li>
+                    <li>Customer portal</li>
+                    <li>Upgrade/downgrade flows</li>
+                    <li>Email notifications</li>
+                    <li>Free trials setup</li>
+                    <li>14-day support</li>
+                </ul>
+                <a href="https://buy.stripe.com/test_pro" onclick="triggerSuccessState()" class="cta-primary" style="display: block; text-align: center; padding: 15px;">Pay & Start $450</a>
+            </div>
+
+            <div class="service-card" data-package="enterprise">
+                <div class="service-icon"><i class="fas fa-building"></i></div>
+                <h3>Enterprise</h3>
+                <div class="service-price">$700</div>
+                <p>Full-scale payment infrastructure</p>
+                <ul class="service-features">
+                    <li>Everything in Pro Package</li>
+                    <li>Advanced webhook system</li>
+                    <li>Stripe Tax integration</li>
+                    <li>Invoice generation</li>
+                    <li>Multi-currency support</li>
+                    <li>Analytics dashboard</li>
+                    <li>30-day support</li>
+                </ul>
+                <a href="https://buy.stripe.com/test_enterprise" onclick="triggerSuccessState()" class="cta-primary" style="display: block; text-align: center; padding: 15px;">Pay & Start $700</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Timeline -->
+    <section class="section" id="process">
+        <h2 class="section-title">How It Works</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-number">1</div>
+                <div class="timeline-content">
+                    <h3>Discovery Call</h3>
+                    <p>We discuss your business needs, payment requirements, and goals. I'll assess what integration package works best for you and answer all your questions.</p>
+                </div>
+                <div style="flex: 1;"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div style="flex: 1;"></div>
+                <div class="timeline-number">2</div>
+                <div class="timeline-content">
+                    <h3>Development & Setup</h3>
+                    <p>I build your payment system with best practices, security standards, and clean code. You get daily progress updates and can review everything as we go.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-number">3</div>
+                <div class="timeline-content">
+                    <h3>Testing & Launch</h3>
+                    <p>Thorough testing in Stripe's test mode, then a smooth transition to production. I walk you through everything and ensure you're comfortable managing your payments.</p>
+                </div>
+                <div style="flex: 1;"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div style="flex: 1;"></div>
+                <div class="timeline-number">4</div>
+                <div class="timeline-content">
+                    <h3>Ongoing Support</h3>
+                    <p>After launch, I provide dedicated support for any questions or issues. You're never left alone - I'm here to ensure your payment system runs smoothly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <h2 class="section-title">Let's Build Your Payment System</h2>
+        <div class="contact-section">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="business">Business/Website Name</label>
+                    <input type="text" id="business" required>
+                </div>
+                <div class="form-group">
+                    <label for="package">Which Package?</label>
+                    <input type="text" id="package" placeholder="Quick Start / Pro / Enterprise" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Tell Me About Your Project</label>
+                    <textarea id="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Project Details →</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px; color: #666;">Response within 4 hours • No spam, ever</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 StripeExpert. Built to help businesses get paid properly.</p>
+    </footer>
+
+    <script>
+        const bot = document.querySelector('.bot-avatar');
+        const bubble = document.getElementById('guideBubble');
+        const text = document.getElementById('guideText');
+
+        let messagesEnabled = true;
+
+        const states = {
+            IDLE: "👋 Hi! Welcome to StripeExpert. I'm here to guide you through setting up payments that actually work. Double-click me to disable messages anytime.",
+            WALKING: "🚶‍♂️ As you scroll, check out the packages. Each one gets you a complete payment system in 48 hours!",
+            HAPPY: "😊 Great choice! This package includes custom checkout pages, webhooks, and full support. You'll be processing payments confidently.",
+            SUCCESS: "🎉 Perfect! After secure payment, I'll start your project right away and deliver a working system within 48 hours."
+        };
+
+        // Welcome message on load
+        window.addEventListener('load', () => {
+            updateBubble(states.IDLE);
+            setTimeout(() => bubble.classList.remove('active'), 4000);
+        });
+
+        // Double-click to toggle messages
+        bot.addEventListener('dblclick', () => {
+            messagesEnabled = !messagesEnabled;
+            if (messagesEnabled) {
+                updateBubble("👋 Messages re-enabled! I'm here to help.", true);
+                setTimeout(() => bubble.classList.remove('active'), 3000);
+            } else {
+                updateBubble("🤐 Messages disabled. Double-click me to turn them back on.", true);
+                setTimeout(() => bubble.classList.remove('active'), 3000);
+            }
+        });
+
+        // 1. Walking Logic (Triggers on Scroll)
+        window.addEventListener('scroll', () => {
+            bot.style.animation = "walking 0.5s infinite"; // Faster tilt
+            updateBubble(states.WALKING);
+            
+            clearTimeout(window.walkTimeout);
+            window.walkTimeout = setTimeout(() => {
+                bot.style.animation = "floating 3s ease-in-out infinite";
+            }, 500);
+        });
+
+        // 2. Waving/Reacting Logic (Triggers on Service Hover)
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                bot.style.transform = "scale(1.2) rotate(-10deg)"; // "Wave" gesture
+                const packageType = card.getAttribute('data-package');
+                let message = "";
+                if (packageType === 'quick') {
+                    message = "😊 Perfect for beginners! You'll get a basic Stripe checkout with custom pages and 7 days of support. Payment starts the 48-hour build.";
+                } else if (packageType === 'pro') {
+                    message = "😊 For growing businesses! Includes subscriptions, customer portal, and email notifications. Full system delivered in 48 hours.";
+                } else if (packageType === 'enterprise') {
+                    message = "😊 For serious operations! Advanced webhooks, tax integration, and analytics. Complete infrastructure in 48 hours.";
+                }
+                updateBubble(message);
+            });
+            card.addEventListener('mouseleave', () => {
+                bot.style.transform = "scale(1) rotate(0deg)";
+            });
+        });
+
+        function updateBubble(message, force = false) {
+            if (!messagesEnabled && !force) return;
+            text.textContent = message;
+            bubble.classList.add('active');
+        }
+
+        function triggerSuccessState() {
+            bot.style.background = "#22c55e"; // Turns Green
+            updateBubble(states.SUCCESS);
+        }
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const business = document.getElementById('business').value;
+            const packageType = document.getElementById('package').value;
+            const message = document.getElementById('message').value;
+            
+            const subject = encodeURIComponent(`Stripe Integration - ${packageType} Package`);
+            const body = encodeURIComponent(
+                `Name: ${name}\n` +
+                `Email: ${email}\n` +
+                `Business: ${business}\n` +
+                `Package: ${packageType}\n\n` +
+                `Project Details:\n${message}`
+            );
+            
+            updateBubble("📧 Thanks! I'll review your details and start building your custom payment system. You'll hear back within 24 hours with next steps.");
+            
+            // Replace with your actual email
+            setTimeout(() => {
+                window.location.href = `mailto:your-email@example.com?subject=${subject}&body=${body}`;
+            }, 2000);
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
